@@ -25,7 +25,7 @@ class Order(models.Model):
         REJECTED='Rejected'
 
     order_id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    user = models.ForeignKey(User, on_delete=models.CASCADE ,related_name='user')
     created_at = models.DateTimeField(auto_now_add=True)
     status = models.CharField(max_length=10, choices=StatusChoices,default=StatusChoices.PENDING)
     product = models.ManyToManyField(Product,through="OrderItem",related_name="orders")
@@ -33,8 +33,8 @@ class Order(models.Model):
         return f"Order #{self.order_id} by {self.user.username}"
 
 class OrderItem(models.Model):
-    order = models.ForeignKey(Order, on_delete=models.CASCADE)
-    product = models.ForeignKey(Product, on_delete=models.CASCADE)
+    order = models.ForeignKey(Order, on_delete=models.CASCADE , related_name="items")
+    product = models.ForeignKey(Product, on_delete=models.CASCADE ,related_name="product")
     quantity = models.PositiveIntegerField()
 
     @property
